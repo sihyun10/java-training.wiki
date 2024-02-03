@@ -132,4 +132,50 @@ A) ```DrinkMenu```클래스는 입력받은 음료 메뉴를 선택해주어 Caf
 > Q. ```menuChoose()```메서드에 **static**을 붙여 정적메서드로 만든 이유는?  
 A) ```DrinkMenu drinkMenu = new DrinkMenu();``` 이처럼 불필요한 객체(인스턴스) 생성 없이 바로 ```DrinkMenu.menuChoose``` 클래스명을 통해 호출하기 위해서이다. 
 
+-------------------------------------
+### [최종 실행 코드 ```main()```]
 
+```java
+import java.util.Scanner;
+
+public class CafeOrderMain {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Worker worker = new Worker();
+
+        while (true) {
+            System.out.print("어떤 음료를 만들까요?");
+            String drink = scanner.nextLine();
+            if (drink.equals("종료")) {
+                System.out.println("프로그램이 종료됩니다.");
+                break;
+            }
+
+            worker.made(drink);
+        }
+    }
+}
+```
+#### 실행결과  
+```
+어떤 음료를 만들까요?americano
+아메리카노 레시피
+에스프레소샷을 뽑는다.
+얼음을 담고 샷을 부어준다.
+
+어떤 음료를 만들까요?cafeLatte
+카페라떼 레시피
+라떼샷을 뽑는다.
+우유를 넣은 뒤, 샷을 부어준다.
+
+어떤 음료를 만들까요?vanillaLatte
+바닐라라떼 레시피
+라떼샷을 뽑는다.
+바닐라베이스와 샷을 부어준다.
+
+어떤 음료를 만들까요?kwid
+없는 메뉴입니다.
+
+어떤 음료를 만들까요?종료
+프로그램이 종료됩니다.
+```
