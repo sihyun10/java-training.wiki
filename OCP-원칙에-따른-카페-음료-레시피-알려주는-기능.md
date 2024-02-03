@@ -1,4 +1,4 @@
-## OCP 원칙에 따른 카페 음료 레시피 알려주는 기능
+[코드 참고](https://github.com/sihyun10/java-training/tree/main/src/training/polymorphism)
 
 <img src="https://github.com/sihyun10/java-training/assets/92582664/236cd8dd-bdcb-40fc-b759-172b3dd39654" height="300"/></br>
 
