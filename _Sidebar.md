@@ -1,0 +1,1 @@
+* [OCP 원칙에 따른 카페 음료 레시피 알려주는 기능](https://github.com/sihyun10/java-training/wiki/OCP-%EC%9B%90%EC%B9%99%EC%97%90-%EB%94%B0%EB%A5%B8-%EC%B9%B4%ED%8E%98-%EC%9D%8C%EB%A3%8C-%EB%A0%88%EC%8B%9C%ED%94%BC-%EC%95%8C%EB%A0%A4%EC%A3%BC%EB%8A%94-%EA%B8%B0%EB%8A%A5)
