@@ -121,7 +121,7 @@ private static void validateIncludeOption(String include) {
 
 ----------------------------------------------------
 
-하지만 여기서 불필요한 중복 코드가 작성되어 날짜 입력 검증 메서드를 분리해주었다.  
+하지만 여기서 불필요한 중복 코드가 작성되어 `KakaoDday클래스`에서 `DateCalculator클래스`로 날짜 입력 검증 메서드를 분리해주었다.  
 
 ```java
 //날짜 입력 검증 메서드
@@ -142,6 +142,68 @@ public static void validateDate(String date) throws DateTimeParseException {
 --------------------------------------------------------------
 
 ### 최종 코드
+
+**DateCalculator.class**
+
+```java
+package training.dateTime;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.temporal.ChronoUnit;
+
+public class DateCalculator {
+    private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy.MM.dd");
+    private static final LocalDate nowDate = LocalDate.now();
+
+    public static void calculateDday(String date, String include) {
+        LocalDate setDate = LocalDate.parse(date, formatter);
+
+        if (nowDate.isBefore(setDate)) {
+            comingDday(setDate);
+        } else if (nowDate.isAfter(setDate)) {
+            passDday(setDate, include);
+        } else if (nowDate.isEqual(setDate)) {
+            nowDday(setDate, include);
+        }
+    }
+
+    private static void comingDday(LocalDate setDate) {
+        long daysBetween = calculateDaysBetween(nowDate, setDate);
+        System.out.println("D-" + daysBetween);
+    }
+
+    private static void passDday(LocalDate setDate, String include) {
+        long daysBetween = calculateDaysBetween(setDate, nowDate);
+        if (include.equals("네")) {
+            daysBetween += 1L;
+        }
+
+        System.out.println("D+" + daysBetween);
+    }
+
+    private static void nowDday(LocalDate setDate, String include) {
+        if (include.equals("네")) {
+            long daysBetween = calculateDaysBetween(setDate, nowDate) + 1L;
+            System.out.println("D+" + daysBetween);
+        } else {
+            System.out.println("D-DAY");
+        }
+    }
+
+    private static long calculateDaysBetween(LocalDate startDate, LocalDate endDate) {
+        return ChronoUnit.DAYS.between(startDate, endDate);
+    }
+
+    //날짜 입력 검증
+    public static void validateDate(String date) throws DateTimeParseException {
+        LocalDate.parse(date, formatter);
+    }
+}
+```
+
+**KakaoDday.class**
 
 ```java
 package training.dateTime;
@@ -182,3 +244,28 @@ public class KakaoDday {
     }
 }
 ```
+
+**실행 결과 예시**
+
+```
+설정하고자 하는 날짜를 입력해주세요[2024.05.14]: 2024-05-30
+[ERROR] 올바른 날짜형식으로 입력해주세요.
+설정하고자 하는 날짜를 입력해주세요[2024.05.14]: 2024.05.30
+설정 날짜를 1일로 포함하겠습니까?[네/아니오]: 2
+[ERROR] '네' 또는 '아니오'로 입력해주세요.
+설정하고자 하는 날짜를 입력해주세요[2024.05.14]: 2024.05.30
+설정 날짜를 1일로 포함하겠습니까?[네/아니오]: 네
+D+11
+```
+
+------------------------------------------------------------
+
+### 아쉬운점   
+
+1) 1일 포함여부를 잘못 입력할 경우, 다시 날짜부터 입력하게끔 하였다.       
+  날짜는 올바르게 입력했지만, 다시 입력해야하기 때문이다.   
+2) 처리가능한 오류, 불가능한 오류를 구분해 잘 처리했는지가 의문이다.      
+  처리가능한 오류라 함은 사용자에게 입력받은 값이 옳게 입력받아지지않으면 예외처리를 해주었다.    
+  하지만 내가 놓친 부분이 있지않을까? 하며 의문이 생겼다.    
+3) 정상, 예외 흐름을 잘 분리한걸까?  
+  
