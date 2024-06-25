@@ -94,7 +94,26 @@ public class AccountMain {
         }
     }
 }
+```  
+
+#### 출력 결과  
+
 ```
+Account{name='홍길동', age=12, id='honggildong'}
+Account{name='맹구', age=5, id='boo'}
+Account{name='짱구', age=5, id='ShinNohara'}
+```
+
+<br>
+
+위의 결과를 보면 알 수 있듯이, `HashSet`은 입력한 순서를 보장하지 않아 출력이 어떻게 될지 모른다.  
+하지만 Set 자료구조의 특징인 중복허용을 하지 않으면서 데이터를 저장하기 때문에, 순서가 중요하지 않는다면  
+`HashSet`구현체를 사용하자.  
+
+그 이유는 충분히 중복 회원을 저장하면 안되는 회원가입 기능을 잘 충족하고 있기 때문이다.  
+
+  
+
 
 
 
